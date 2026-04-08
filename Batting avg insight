@@ -1,0 +1,35 @@
+def safe_average(runs, dismissals):
+    """Calculates batting average, avoiding division by zero."""
+    if dismissals <= 0:
+        return float(runs)
+    return runs / dismissals
+
+def batting_average_insight(data):
+    # Calculate total 'outs' (dismissals)
+    outs = data["innings"] - data["not_outs"]
+    
+    # Calculate the average using the safe_average function
+    avg = safe_average(data["runs"], outs)
+    
+    # Print the summary
+    print("\nBatting Average Insight")
+    print(f"Runs: {data['runs']}, Outs: {outs}, Average: {avg:.2f}")
+    
+    # Conditional logic for assessment
+    if avg >= 50:
+        print("Assessment: Elite")
+    elif avg >= 45:
+        print("Assessment: Very Strong")
+    else:
+        print("Assessment: Good")
+
+# Sample data for testing
+player_stats = {
+    "runs": 12000,
+    "innings": 250,
+    "not_outs": 30
+}
+
+# Execution call
+if __name__ == "__main__":
+    batting_average_insight(player_stats)
